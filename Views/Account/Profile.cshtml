@@ -1,0 +1,26 @@
+@model UserAccount
+@{
+    ViewData["Title"] = "Менің профилім";
+}
+
+<section class="privacy-page reveal">
+    <p class="eyebrow">MY ACCOUNT</p>
+    <h1>Жеке кабинет</h1>
+
+    <div class="privacy-grid">
+        <article class="privacy-card">
+            <h2>Негізгі деректер</h2>
+            <p><strong>Аты-жөні:</strong> @Model.FullName</p>
+            <p><strong>Email:</strong> @Model.Email</p>
+            <p><strong>Телефон:</strong> @Model.Phone</p>
+        </article>
+        <article class="privacy-card">
+            <h2>Саяхат құралдары</h2>
+            <p>Архивте сіз барған жерлер сақталады, ал Admin панельде өз турларыңызды қоса аласыз.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" asp-controller="Travel" asp-action="Archive">Архив тарихы</a>
+                <a class="btn btn-ghost" asp-controller="Travel" asp-action="AdminTours">Админ тур панелі</a>
+            </div>
+        </article>
+    </div>
+</section>

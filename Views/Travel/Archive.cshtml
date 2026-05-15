@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Архив тарихы";
+}
+
+<section class="privacy-page reveal">
+    <p class="eyebrow">TRAVEL ARCHIVE</p>
+    <h1>Где вы были: аккаунт архив</h1>
+    <p class="privacy-intro">Бұл бетте сіздің өткен сапарларыңыз сақталады.</p>
+
+    <div class="travel-grid">
+        <article class="travel-card">
+            <h3>Барып келген орындар</h3>
+            <div id="archive-history-list" class="result-list">
+                <article class="result-card">Жүктеліп жатыр...</article>
+            </div>
+        </article>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/travel-archive.js" asp-append-version="true"></script>
+}

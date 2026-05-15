@@ -1,0 +1,39 @@
+@model DestinationViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="destination-page reveal">
+    <a class="btn btn-ghost" asp-controller="Home" asp-action="Index" asp-fragment="routes">Барлық бағытқа оралу</a>
+
+    <div class="destination-hero">
+        <div class="destination-media">
+            <img src="@Model.ImageUrl" alt="@Model.Title" loading="lazy" />
+        </div>
+
+        <article class="destination-copy">
+            <p class="eyebrow">@Model.Region</p>
+            <h1>@Model.Title</h1>
+            <p class="destination-meta">@Model.CardMeta</p>
+            <p class="destination-description">@Model.FullDescription</p>
+        </article>
+    </div>
+
+    <article class="destination-panel">
+        <h2>Әлеуметтік желілер</h2>
+
+        @if (Model.SocialLinks.Count == 0)
+        {
+            <p class="destination-muted">Әлеуметтік сілтемелер кейін қосылады.</p>
+        }
+        else
+        {
+            <div class="social-list">
+                @foreach (var link in Model.SocialLinks)
+                {
+                    <a class="social-link" href="@link.Url" target="_blank" rel="noopener noreferrer">@link.Network</a>
+                }
+            </div>
+        }
+    </article>
+</section>

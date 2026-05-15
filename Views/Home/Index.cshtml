@@ -1,0 +1,225 @@
+@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Тур Агентства";
+}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+<section class="hero reveal">
+    <p class="eyebrow">ТУР АГЕНТСТВА ТУРАЛЫ</p>
+    <h1>Қазақстан ішінаралық саяхатшыларға арналған</h1>
+    <p class="hero-copy">
+        Геолокация, карта, маршрут және AI-план бір жерде. Маршрут пен архивті басқару бір терезеде.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="#routes">Турларды көру</a>
+        <a class="btn btn-ghost" href="#travel-tools">Travel Tools</a>
+    </div>
+
+    <div class="hero-metrics">
+        <div>
+            <span>@Model.Destinations.Count</span>
+            <p>Туристикалық орын</p>
+        </div>
+        <div>
+            <span>Map</span>
+            <p>Карта және бағыт</p>
+        </div>
+        <div>
+            <span>AI</span>
+            <p>Бюджетке сай план</p>
+        </div>
+    </div>
+</section>
+
+<section class="route-wall reveal" id="routes">
+    @foreach (var destination in Model.Destinations)
+    {
+        <a class="route-card route-link @destination.CardClass reveal"
+           style="--delay: @destination.Delay;"
+           asp-controller="Home"
+           asp-action="Destination"
+           asp-route-slug="@destination.Slug">
+            <p class="card-kicker">@destination.Region</p>
+            <h2>@destination.Title</h2>
+            <p>@destination.Summary</p>
+            <p class="card-meta">@destination.CardMeta</p>
+        </a>
+    }
+</section>
+
+<section class="format reveal" id="format">
+    <div class="format-copy">
+        <p class="eyebrow">Біз қалай жұмыс жасаймыз</p>
+    </div>
+    <div class="format-grid">
+        <article>
+            <h3>01. Өтінім</h3>
+            <p>Күніңізді, бюджет аралығын және сапар көңіл күйін қысқаша жазып жібересіз.</p>
+        </article>
+        <article>
+            <h3>02. Жоспар</h3>
+            <p>Біз сізге уақыт кестесі, логистика және ашық бағасы бар маршрут нұсқаларын ұсынамыз.</p>
+        </article>
+        <article>
+            <h3>03. Бастау</h3>
+            <p>Растаудан кейін нақты кесте, байланыс нөмірлері және қолдау жоспары беріледі.</p>
+        </article>
+    </div>
+</section>
+
+<section class="travel-tools reveal"
+         id="travel-tools"
+         data-authenticated="@Model.IsAuthenticated.ToString().ToLowerInvariant()"
+         data-user-name="@Model.CurrentUserName">
+    <div class="travel-tools-header">
+        <p class="eyebrow">Smart Travel Stack</p>
+        <h2>Карта, архив, билеттер және ИИ агент</h2>
+        <p class="travel-subtitle">Егер аккаунтқа кірген болсаңыз, барлық дерек өз профиліңізге сақталады.</p>
+    </div>
+
+    @if (Model.IsAuthenticated)
+    {
+        <div class="travel-links">
+            <a class="btn btn-ghost" asp-controller="Travel" asp-action="Archive">Архив тарихы</a>
+            <a class="btn btn-ghost" asp-controller="Travel" asp-action="AdminTours">Тур админ панелі</a>
+        </div>
+    }
+    else
+    {
+        <div class="travel-auth-hint">
+            Функцияларды толық қолдану үшін аккаунтқа кіріңіз:
+            <a asp-controller="Account" asp-action="Login">Login</a>
+        </div>
+    }
+
+    <div class="travel-grid">
+        <article class="travel-card">
+            <h3>Геолокация</h3>
+            <p>Рұқсат берсеңіз, карта сіздің ағымдағы орныңызды көрсетеді және формаларды автоматты толтыруға көмектеседі.</p>
+            <div class="travel-actions">
+                <button type="button" class="btn btn-primary" id="request-location-btn">Геолокацияға рұқсат беру</button>
+            </div>
+            <p class="travel-status" id="location-status">Күту режимі...</p>
+        </article>
+
+        <article class="travel-card travel-card-map">
+            <h3>Карта (Қазақстан)</h3>
+            <p>Оң жақтағы бос кеңістікке интерактив карта қосылды: өз орныңызды, маршрутты және қызықты нүктелерді көре аласыз.</p>
+            <div id="kz-map" class="kz-map" aria-label="Map"></div>
+            <p class="travel-note" id="map-note">Карта дайын. Маршрут іздеу формасын қолданып көріңіз.</p>
+        </article>
+    </div>
+
+    <div class="travel-grid travel-grid-bottom">
+        <article class="travel-card">
+            <h3>Арзан ЖД/Авиа іздеу және авто маршрут</h3>
+            <form id="travel-search-form" class="travel-form" novalidate>
+                <label for="from-city">Қайдан</label>
+                <input class="form-control" id="from-city" name="from-city" placeholder="Мысалы: Алматы" required />
+
+                <label for="to-city">Қайда</label>
+                <input class="form-control" id="to-city" name="to-city" placeholder="Мысалы: Астана" required />
+
+                <label for="transport-type">Көлік түрі</label>
+                <select class="form-control" id="transport-type" name="transport-type">
+                    <option value="rail">ЖД</option>
+                    <option value="air">Авиа</option>
+                    <option value="car">Көлікпен</option>
+                </select>
+
+                <label for="budget-limit">Бюджет лимиті (₸)</label>
+                <input class="form-control" id="budget-limit" name="budget-limit" type="number" min="0" step="1000" placeholder="150000" />
+
+                <label for="route-mode">Көлікпен режим</label>
+                <select class="form-control" id="route-mode" name="route-mode">
+                    <option value="direct">Прямой қысқа маршрут</option>
+                    <option value="scenic">Керемет жерлерге кіріп шығу</option>
+                </select>
+
+                <button type="submit" class="btn btn-primary">Іздеу / Маршрут құру</button>
+            </form>
+            <div id="search-results" class="search-results">Нәтижелер осында шығады.</div>
+        </article>
+
+        <article class="travel-card">
+            <h3>Архивке сақтау</h3>
+            <form id="history-form" class="travel-form" novalidate>
+                <label for="history-place">Орын атауы</label>
+                <input class="form-control" id="history-place" name="history-place" placeholder="Бурабай" required />
+
+                <label for="history-country">Ел</label>
+                <input class="form-control" id="history-country" name="history-country" placeholder="Kazakhstan" />
+
+                <label for="history-city">Қала</label>
+                <input class="form-control" id="history-city" name="history-city" placeholder="Көкшетау" />
+
+                <label for="history-budget">Бюджет (₸)</label>
+                <input class="form-control" id="history-budget" name="history-budget" type="number" min="0" step="1000" />
+
+                <label for="history-duration">Уақыт (сағат)</label>
+                <input class="form-control" id="history-duration" name="history-duration" type="number" min="1" step="1" />
+
+                <label for="history-notes">Ескерту</label>
+                <textarea class="form-control" id="history-notes" name="history-notes" rows="4" placeholder="Маршрут/түсініктеме"></textarea>
+
+                <button type="submit" class="btn btn-primary">Архивке сақтау</button>
+            </form>
+            <p class="travel-status" id="history-status">Дайын</p>
+        </article>
+    </div>
+
+    <article class="travel-card travel-ai-card">
+        <h3>ИИ агент (бюджет + уақыт + маршрут)</h3>
+        <p>Главный беттін соңына қосылды: бюджет, уақыт және маршрут режиміне сүйеніп сапар жоспарын береді.</p>
+
+        <form id="ai-plan-form" class="travel-form travel-form-inline" novalidate>
+            <div>
+                <label for="ai-destination">Бағыт</label>
+                <input class="form-control" id="ai-destination" name="ai-destination" placeholder="Түркістан" required />
+            </div>
+            <div>
+                <label for="ai-budget">Бюджет (₸)</label>
+                <input class="form-control" id="ai-budget" name="ai-budget" type="number" min="0" step="1000" placeholder="180000" />
+            </div>
+            <div>
+                <label for="ai-hours">Уақыт (сағат)</label>
+                <input class="form-control" id="ai-hours" name="ai-hours" type="number" min="1" step="1" placeholder="36" />
+            </div>
+            <div>
+                <label for="ai-transport">Көлік</label>
+                <select class="form-control" id="ai-transport" name="ai-transport">
+                    <option value="rail">ЖД</option>
+                    <option value="air">Авиа</option>
+                    <option value="car">Көлікпен</option>
+                    <option value="mixed">Аралас</option>
+                </select>
+            </div>
+            <div class="travel-checkbox-row">
+                <input id="ai-scenic" type="checkbox" />
+                <label for="ai-scenic">Живописный маршрут</label>
+            </div>
+            <div class="travel-wide">
+                <label for="ai-preferences">Қалауыңыз</label>
+                <input class="form-control" id="ai-preferences" name="ai-preferences" placeholder="Отбасылық демалыс, тыныш орындар" />
+            </div>
+            <div class="travel-wide">
+                <button type="submit" class="btn btn-primary">AI жоспар құру</button>
+            </div>
+        </form>
+
+        <pre class="ai-output" id="ai-output">AI жауабы осында көрінеді.</pre>
+    </article>
+</section>
+
+<section class="contact reveal" id="contact">
+    <p class="eyebrow">Планды Бастау</p>
+    <h2></h2>
+    <p>Бізге жазыныз! 24 сағатта жауап береміз.</p>
+    <a class="btn btn-primary">khystaubayov@mail.ru / khystaubayov@gmail.com</a>
+</section>
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" src="~/js/home-travel-tools.js" asp-append-version="true"></script>
+}

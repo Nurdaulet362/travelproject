@@ -1,0 +1,14 @@
+bin/
+obj/
+out/
+.idea/
+.DS_Store
+
+# Local database/secrets
+app.db
+*.db
+*.db-shm
+*.db-wal
+*.user
+*.suo
+*.DotSettings.user

@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Tour Admin";
+}
+
+<section class="privacy-page reveal">
+    <p class="eyebrow">ADMIN PANEL</p>
+    <h1>Тур/билет қосу (my account)</h1>
+    <p class="privacy-intro">Осында қосылған турлар мен билет ұсыныстары басты беттегі арзан іздеу жүйесінде шығады.</p>
+
+    <div class="travel-grid">
+        <article class="travel-card">
+            <h3>Жаңа тур немесе билет қосу</h3>
+            <form id="tour-form" class="travel-form" novalidate>
+                <label for="tour-title">Атауы</label>
+                <input class="form-control" id="tour-title" placeholder="Алматы - Астана ночной поезд" required />
+
+                <label for="tour-country">Ел</label>
+                <input class="form-control" id="tour-country" value="Kazakhstan" />
+
+                <label for="tour-from">Қайдан</label>
+                <input class="form-control" id="tour-from" placeholder="Алматы" required />
+
+                <label for="tour-to">Қайда</label>
+                <input class="form-control" id="tour-to" placeholder="Астана" required />
+
+                <label for="tour-transport">Көлік</label>
+                <select class="form-control" id="tour-transport">
+                    <option value="rail">ЖД</option>
+                    <option value="air">Авиа</option>
+                    <option value="car">Көлікпен</option>
+                    <option value="mixed">Аралас</option>
+                </select>
+
+                <label for="tour-price">Баға (₸)</label>
+                <input class="form-control" id="tour-price" type="number" min="1" step="100" required />
+
+                <label for="tour-duration">Уақыт (сағат)</label>
+                <input class="form-control" id="tour-duration" type="number" min="1" step="1" required />
+
+                <label for="tour-description">Сипаттама</label>
+                <textarea class="form-control" id="tour-description" rows="4" placeholder="Не кіреді, шарттары"></textarea>
+
+                <label for="tour-link">Бронь сілтемесі</label>
+                <input class="form-control" id="tour-link" placeholder="https://..." />
+
+                <button type="submit" class="btn btn-primary">Қосу</button>
+            </form>
+            <p class="travel-status" id="tour-form-status">Дайын</p>
+        </article>
+
+        <article class="travel-card">
+            <h3>Менің турларым</h3>
+            <div id="my-tours-list" class="result-list">
+                <article class="result-card">Жүктеліп жатыр...</article>
+            </div>
+        </article>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/travel-admin-tours.js" asp-append-version="true"></script>
+}

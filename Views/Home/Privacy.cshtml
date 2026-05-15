@@ -1,0 +1,67 @@
+﻿@model PrivacyPageViewModel
+@{
+    ViewData["Title"] = "Кері байланыс және тіркелу";
+}
+
+<section class="privacy-page reveal">
+    <p class="eyebrow">БІЗБЕН БАЙЛАНЫС</p>
+    <h1>@ViewData["Title"]</h1>
+    <p class="privacy-intro">
+        Сұрағыңыз болса хабарлама қалдырыңыз немесе шағын тіркелу формасын толтырыңыз.
+        Команда сізбен қысқа уақытта байланысады.
+    </p>
+
+    <div class="privacy-grid">
+        <article class="privacy-card">
+            <h2>Кері байланыс</h2>
+            @if (TempData["FeedbackSuccess"] is string feedbackSuccess)
+            {
+                <p class="form-success">@feedbackSuccess</p>
+            }
+            <form asp-action="SendFeedback" asp-controller="Home" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="form-error"></div>
+                <label asp-for="Feedback.Name">Аты-жөні</label>
+                <input asp-for="Feedback.Name" class="form-control" placeholder="Атыңызды жазыңыз" />
+                <span asp-validation-for="Feedback.Name" class="form-error"></span>
+
+                <label asp-for="Feedback.Email">Email</label>
+                <input asp-for="Feedback.Email" class="form-control" placeholder="example@mail.com" />
+                <span asp-validation-for="Feedback.Email" class="form-error"></span>
+
+                <label asp-for="Feedback.Message">Хабарлама</label>
+                <textarea asp-for="Feedback.Message" class="form-control" rows="5" placeholder="Сапар туралы сұрағыңызды жазыңыз"></textarea>
+                <span asp-validation-for="Feedback.Message" class="form-error"></span>
+
+                <button type="submit" class="btn btn-primary">Жіберу</button>
+            </form>
+        </article>
+
+        <article class="privacy-card">
+            <h2>Жылдам тіркелу</h2>
+            @if (TempData["RegistrationSuccess"] is string registrationSuccess)
+            {
+                <p class="form-success">@registrationSuccess</p>
+            }
+            <form asp-action="RegisterInterest" asp-controller="Home" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="form-error"></div>
+                <label asp-for="Registration.FullName">Аты-жөні</label>
+                <input asp-for="Registration.FullName" class="form-control" placeholder="Толық аты-жөніңіз" />
+                <span asp-validation-for="Registration.FullName" class="form-error"></span>
+
+                <label asp-for="Registration.Phone">Телефон</label>
+                <input asp-for="Registration.Phone" class="form-control" placeholder="+7 777 000 00 00" />
+                <span asp-validation-for="Registration.Phone" class="form-error"></span>
+
+                <label asp-for="Registration.Destination">Бағыт</label>
+                <input asp-for="Registration.Destination" class="form-control" placeholder="Мысалы: Бурабай, Шарын" />
+                <span asp-validation-for="Registration.Destination" class="form-error"></span>
+
+                <button type="submit" class="btn btn-ghost">Тіркелу</button>
+            </form>
+        </article>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,42 @@
+@model RegisterAccountViewModel
+@{
+    ViewData["Title"] = "Тіркелу";
+}
+
+<section class="privacy-page reveal">
+    <p class="eyebrow">ACCOUNT</p>
+    <h1>Жаңа аккаунт ашу</h1>
+    <p class="privacy-intro">Тіркелгеннен кейін жеке кабинетте өз деректеріңізді көре аласыз.</p>
+
+    <article class="privacy-card">
+        <form asp-action="Register" asp-controller="Account" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
+
+            <label asp-for="FullName">Аты-жөні</label>
+            <input asp-for="FullName" class="form-control" placeholder="Толық аты-жөніңіз" />
+            <span asp-validation-for="FullName" class="form-error"></span>
+
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" class="form-control" placeholder="example@mail.com" />
+            <span asp-validation-for="Email" class="form-error"></span>
+
+            <label asp-for="Phone">Телефон</label>
+            <input asp-for="Phone" class="form-control" placeholder="+7 777 000 00 00" />
+            <span asp-validation-for="Phone" class="form-error"></span>
+
+            <label asp-for="Password">Құпиясөз</label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="form-error"></span>
+
+            <label asp-for="ConfirmPassword">Құпиясөзді қайталау</label>
+            <input asp-for="ConfirmPassword" class="form-control" />
+            <span asp-validation-for="ConfirmPassword" class="form-error"></span>
+
+            <button type="submit" class="btn btn-primary">Тіркелу</button>
+        </form>
+    </article>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

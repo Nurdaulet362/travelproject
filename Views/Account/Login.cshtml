@@ -1,0 +1,28 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Кіру";
+}
+
+<section class="privacy-page reveal">
+    <p class="eyebrow">ACCOUNT</p>
+    <h1>Аккаунтқа кіру</h1>
+    <p class="privacy-intro">Email және құпиясөз арқылы кіріңіз.</p>
+
+    <article class="privacy-card">
+        <form asp-action="Login" asp-controller="Account" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" class="form-control" placeholder="example@mail.com" />
+            <span asp-validation-for="Email" class="form-error"></span>
+            <label asp-for="Password">Құпиясөз</label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="form-error"></span>
+
+            <button type="submit" class="btn btn-primary">Кіру</button>
+        </form>
+    </article>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
