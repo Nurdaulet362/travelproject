@@ -1,4 +1,4 @@
-# Render Deploy (ASP.NET Core + PostgreSQL)
+# Render Deploy (ASP.NET Core + PostgreSQL, Docker on Render)
 
 ## 1) Build and run locally
 ```bash
@@ -23,9 +23,11 @@ Create a PostgreSQL instance and copy one of these:
 - or separate values (host, db, user, password)
 
 ## 4) Create Web Service on Render
-- Runtime: `.NET`
-- Build Command: `dotnet publish -c Release -o out`
-- Start Command: `dotnet out/TravelProject.dll`
+- Service type: `Web Service`
+- Language: `Docker`
+- Root Directory: leave empty (repo root)
+- Dockerfile path: `./Dockerfile`
+- Docker Command: leave empty (uses `CMD` from Dockerfile)
 
 ## 5) Environment variables (Web Service)
 Use one of two options.
@@ -44,3 +46,7 @@ If you need to create new migration before deploy:
 dotnet tool install --global dotnet-ef
 dotnet ef migrations add <MigrationName>
 ```
+
+## Notes (Free plan)
+- Free web services can spin down after inactivity.
+- Free Render Postgres expires after 30 days (with a 14-day upgrade grace period).
